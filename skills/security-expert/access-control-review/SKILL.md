@@ -55,6 +55,8 @@ Read `references/failure-catalogue.md` and record a verdict for each class: appl
 - User interface failures — Trojan horses, confused deputy, confirmation fatigue
 - Environmental creep — the model outliving the environment it was built for
 
+The catalogue names each class and explains why it matters; it does not carry the procedure. When memory safety applies, run `memory-corruption-review` for the overflow classes, the exploitability questions and the mitigations.
+
 ## 5. Check least privilege and safe defaults
 
 - Does each program hold only the privilege it needs? Applications demanding to run as root, out of laziness or to collect data they should not have, is a finding in itself.

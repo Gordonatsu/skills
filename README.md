@@ -2,8 +2,8 @@
 
 Two kinds of skill live here. Three decision gates force a decision before an
 irreversible step — writing the spec, landing a risky change, shipping. The other
-thirty-six are reference tools: twelve working toolkits and twenty-four review
-instruments you point at a design, a codebase or an API.
+forty-eight are reference tools: twelve working toolkits and thirty-six review
+instruments you point at a design, an API or the source code itself.
 
 Built on the [Agent Skills](https://agentskills.io) open standard, so they work in
 any coding agent that reads a `SKILL.md` folder.
@@ -15,6 +15,7 @@ any coding agent that reads a `SKILL.md` folder.
 | Decision gates | 3 | Before the irreversible step |
 | Security design reviews | 14 | During a design or architecture review |
 | API security reviews | 10 | Against a specified or running API |
+| Code security reviews | 12 | Against the source code itself |
 | Toolkits | 12 | Only when you ask |
 
 ## Install
@@ -100,7 +101,42 @@ A later pass added two catalogues: `api-injection-review/references/ssrf-and-des
 `ledger-integrity-design/references/payment-implementation.md`. Both sit in skills that
 already carried a `references/` folder, so the counts above still hold. Secrets reviews
 route to `secrun-qoder-plugin`'s `secret-scan`. Domains 8 (client-side and platform) and
-10 (supply chain and DevSecOps) still need a source of their own.
+10 (supply chain and DevSecOps) still need a source of their own — the code set below
+later gave domain 8 its platform half, but the client-side half of that domain and all of
+domain 10 remain uncovered.
+
+## Code security reviews
+
+Twelve skills extracted from Mark Dowd, John McDonald and Justin Schuh, *The Art of
+Software Security Assessment* (Addison-Wesley, 2007). Same shape as the two sets above —
+review instruments, auto-invocable so both the main agent and the Security Auditor can
+reach them. Three carry a `references/` folder; nine are single files.
+
+They work at code level rather than design or request level: the Anderson skills ask
+whether a control is sound, the API skills ask what an endpoint does when it is called
+the wrong way, and these ask what the source does with a value it should not have trusted.
+
+| Skill | Description |
+| --- | --- |
+| [code-audit-process](skills/security-expert/code-audit-process) | Run a source review as a process: scope it, cycle through plan, work and reflect, and pick a reading strategy. |
+| [program-structure-review](skills/security-expert/program-structure-review) | Audit functions, variables, loops and memory management for the small mistakes that become bugs. |
+| [memory-corruption-review](skills/security-expert/memory-corruption-review) | Find buffer overflows and judge what each one actually lets an attacker do. |
+| [c-language-vulnerability-review](skills/security-expert/c-language-vulnerability-review) | Catch the C conversions and arithmetic that quietly turn a safe-looking length into a wrong one. |
+| [string-metacharacter-review](skills/security-expert/string-metacharacter-review) | Check string handling, delimiters, escaping and encoding for inputs that change meaning. |
+| [concurrency-state-review](skills/security-expert/concurrency-state-review) | Find races, deadlocks and unsafe signal handling inside one process. |
+| [operational-security-review](skills/security-expert/operational-security-review) | Review the deployment: what is exposed, what it ships with, and what the host and network do around it. |
+| [unix-privilege-file-review](skills/security-expert/unix-privilege-file-review) | Audit setuid programs, permissions, links, temporary files and file races on UNIX. |
+| [unix-process-ipc-review](skills/security-expert/unix-process-ipc-review) | Audit process creation, inherited descriptors and environment, IPC and RPC on UNIX. |
+| [windows-platform-security-review](skills/security-expert/windows-platform-security-review) | Audit Windows objects, tokens, ACLs, DLL loading, pipes, RPC and COM against the platform's own model. |
+| [network-application-protocol-review](skills/security-expert/network-application-protocol-review) | Audit a protocol or file-format parser, including ASN.1 and DNS. |
+| [network-protocol-review](skills/security-expert/network-protocol-review) | Audit packet parsing, fragmentation, TCP state and firewall behaviour. |
+
+Two existing skills were enriched rather than duplicated. `security-design-frame` gained
+`references/vulnerability-classes.md` (the design, implementation and operational classes
+and the six common threads) and `references/threat-modelling.md` (the five-phase
+procedure), and `access-control-review` now points at `memory-corruption-review` from its
+failure-catalogue step. The book's two web chapters did not become skills: the API set
+already covers the executable parts at request level, so that material stays in `raw/`.
 
 ## Toolkits
 
@@ -171,11 +207,25 @@ skills/
     ├── api-rate-limit-review/
     ├── api-attack-surface-inventory/
     ├── api-business-logic-review/
-    └── graphql-security-review/
+    ├── graphql-security-review/
+    ├── code-audit-process/
+    ├── program-structure-review/
+    ├── memory-corruption-review/
+    ├── c-language-vulnerability-review/
+    ├── string-metacharacter-review/
+    ├── concurrency-state-review/
+    ├── operational-security-review/
+    ├── unix-privilege-file-review/
+    ├── unix-process-ipc-review/
+    ├── windows-platform-security-review/
+    ├── network-application-protocol-review/
+    └── network-protocol-review/
 ```
 
 One directory per skill, named after the skill. `SKILL.md` is the entry point; a
-skill may also carry `references/`, `scripts/` or `assets/` beside it.
+skill may also carry `references/`, `scripts/` or `assets/` beside it. The three
+review sets — design, API, code — share `security-expert/`; the sections earlier in
+this file group them by source and level, not by directory.
 
 `raw/` holds extracted material that is deliberately **not** installed: skills built
 from a source but not selected for the live set, kept so they can be promoted later
@@ -193,7 +243,7 @@ Pragmatic Programmer* (Addison Wesley, 1999). Framework names, tests and Tip wor
 are theirs; examples are modernised from the 1999 originals. Each reference file cites
 its section and Tip number.
 
-The fourteen `security-expert` skills come from Ross Anderson, *Security Engineering*
+The fourteen design-review skills come from Ross Anderson, *Security Engineering*
 (Wiley, 3rd ed., 2020); framework, attack and failure names are his. They cite nothing
 by design — each is an operational procedure, not an extract, so the book stays the
 reference. Exception: `ledger-integrity-design/references/payment-implementation.md` is
@@ -207,9 +257,18 @@ the Anderson set. One catalogue, `api-injection-review/references/ssrf-and-deser
 is practice rather than extract: the book never mentions SSRF, deserialisation or
 webhooks.
 
+The twelve code-review skills come from Mark Dowd, John McDonald and
+Justin Schuh, *The Art of Software Security Assessment: Identifying and Preventing
+Software Vulnerabilities* (Addison-Wesley, 2007). The strategy names (CC1–CC5, CP1–CP6,
+DG1–DG4), the audit-log and scorecard formats, and the attack and failure names are the
+authors' own. The skill bodies cite nothing, like the two sets above; the three
+`references/` files name the chapter and section each block came from. A browsable
+chapter library for the book is kept outside this repo.
+
 ## Where to start
 
 Run a gate first: `grill-me-till-prd` for an idea, `risky-changes` for a risky
 change, `build-review-ship` before anything ships. While you build, the toolkits are
 the reference. When you review, open the matching review set — design first, then the
-API set against the calls the service actually makes.
+API set against the calls the service actually makes, then the code set against the
+source when you have it.

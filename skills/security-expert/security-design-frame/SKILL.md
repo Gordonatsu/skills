@@ -82,6 +82,23 @@ You cannot defend against everything and still do useful work at a reasonable co
 
 Read `references/opponent-profiles.md` for the four opponent classes and what each does in practice.
 
+## 8. Place the flaw, then model the system
+
+The pillars tell you whether a control is real. Two references carry the review instruments
+that sit underneath them:
+
+- `references/vulnerability-classes.md` — the design, implementation and operational
+  classes, the gray areas between them, and the six common threads (input and data flow,
+  trust relationships, assumptions and misplaced trust, interfaces, environmental attacks,
+  exceptional conditions) that decide where flaws surface.
+- `references/threat-modelling.md` — the five-phase procedure: information collection,
+  architecture modelling, threat identification with attack trees, documentation with risk
+  ratings, and prioritising the implementation review.
+
+Use the classes to say what kind of finding you have and the threads to decide where to look
+next. Use the procedure when the review needs a model of the system rather than a verdict on
+a control.
+
 ## Output
 
 Produce four short verdicts, one per pillar, each marked **holds**, **weak** or **unverified**:
@@ -97,6 +114,8 @@ Then name the opponent class and the single weakest link. Do not recommend a con
 
 - `references/opponent-profiles.md` — the four opponent classes, their methods, and how attacks scale.
 - `references/incentive-check.md` — recurring patterns where guards are rewarded for not guarding, and what to do about it.
+- `references/vulnerability-classes.md` — the design, implementation and operational classes, their gray areas, and the six common threads.
+- `references/threat-modelling.md` — the five-phase threat-modelling procedure and how it prioritises an implementation review.
 
 ## Related skills
 
