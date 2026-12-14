@@ -19,7 +19,9 @@ hardcoding them, because a recreated agent gets a new ID.
 
 Roster: normal = one seat. Huge = all four.
 
-Before dispatch, call `mcp__qca__list_agents` and `mcp__qca__list_environments`
+The session tools are unprefixed in Qoder: `list_agents`, `list_environments`, `create_session`, `send_session_events`, `get_session`, `list_session_event_summaries`, `list_session_events`, `archive_session`. Add the host's MCP prefix only if it mounts them under one.
+
+Before dispatch, call `list_agents` and `list_environments`
 and match the names. Never invent an ID, and never paste a real ID back into
 this file.
 
@@ -38,7 +40,7 @@ Never push main. Ask before pushing.
 
 ## Create the session
 
-`mcp__qca__create_session`:
+`create_session`:
 
 ```json
 {
@@ -62,17 +64,17 @@ Creating a session does not send the message.
 
 ## Send the brief
 
-`mcp__qca__send_session_events` with one `user.message` event. The text is in `reviewer-briefs.md`.
+`send_session_events` with one `user.message` event. The text is in `reviewer-briefs.md`.
 
 ## Poll
 
-1. `mcp__qca__get_session` and read `item.status`.
-2. `mcp__qca__list_session_event_summaries` with `order: "asc"`, `limit: 100`.
-3. At `idle` or `terminated`, read the final output with `mcp__qca__list_session_events`, `types: ["agent.message"]`, `order: "desc"`, `limit: 1`.
+1. `get_session` and read `item.status`.
+2. `list_session_event_summaries` with `order: "asc"`, `limit: 100`.
+3. At `idle` or `terminated`, read the final output with `list_session_events`, `types: ["agent.message"]`, `order: "desc"`, `limit: 1`.
 4. If the session asks for a tool confirmation, show the requested tool and action, then answer with a `user.tool_confirmation` event (`result: "allow"` or `"deny"`).
 
 Give up after about 15 minutes: continue with local reviewers and say the cloud seat did not return.
 
 ## After the review
 
-`mcp__qca__archive_session` on each finished session so the session list stays readable.
+`archive_session` on each finished session so the session list stays readable.

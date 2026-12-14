@@ -4,6 +4,8 @@ What to check before landing, and the writing rules behind each check. The
 question is not "does it run" — the build gate already answered that — but
 "what am I actually handing over, and would I put my name on it".
 
+The expanded rules live in the `expert-delivery` skill; the duplication, coupling and reversibility checks live in the `dry-orthogonality-review` skill.
+
 ## The six checks
 
 1. The documentation is built in, not bolted on.

@@ -85,9 +85,9 @@ Any match → put the security auditor in the roster automatically and show whic
 1. **Detect the path.** Protected main, or other people push to it → branch and open a PR (`gh`, or gstack `/ship`). Your own repo with a writable main → `git pull --rebase`, then push to main.
 2. **Security.** Two checks, two tools. The security auditor's findings from phase 2 are ruled first: must-fix items fixed, 5–7 band raised with the user. Then run the L3 deep review on the diff (`security-scan` skill). Both block the push. If security paths matched and the auditor never ran, stop — that is a skipped gate, not a waived one. If L3 is switched off in your security settings, say so plainly and ask whether to push without it.
 3. **Approve the push.** Stop immediately before it and ask. Refuse to run with uncommitted changes.
-4. **Delivery check.** Confirm what you are handing over, not just that it runs: the documentation is built in rather than bolted on, the comments explain *why* rather than restating the code, the people receiving it know what to expect, and you would put your name on it. Detail and the writing rules: `references/delivery.md`.
+4. **Delivery check.** Confirm what you are handing over, not just that it runs: the documentation is built in rather than bolted on, the comments explain *why* rather than restating the code, the people receiving it know what to expect, and you would put your name on it. Detail and the writing rules: `references/delivery.md`. Load the `expert-delivery` skill for the expanded rules, and run the `dry-orthogonality-review` skill on the diff for duplicated knowledge, coupling and reversibility.
 5. **Watch CI** to completion (`gh run watch`, in the background). Green → continue. Red → show the failing job and its logs, stop, and let the user choose fix-forward or revert. Give up after about 20 minutes and hand back with the current status.
-6. **After landing.** Audit what actually arrived on main against the approved set: unexpected files, stray debug code or logs, lockfile and dependency changes, config, env and migration changes, anything that looks like a secret. Then hit the live app and re-run the golden path with a screenshot. Ask for the deployed URL once per repo and keep it in project memory.
+6. **After landing.** Audit what actually arrived on main against the approved set: unexpected files, stray debug code or logs, lockfile and dependency changes, config, env and migration changes, anything that looks like a secret. Then hit the live app and re-run the golden path with a screenshot. Ask for the deployed URL once per repo and keep it in project memory; if it is not in memory or no longer resolves at smoke-check time, ask for it again rather than skipping the live check.
 7. **Risky changes only.** Offer the L4 cloud scan after landing (see *Gates*). It is asynchronous: it returns a report link and results are picked up later.
 8. **If the post-land check finds a bug**, show the evidence and ask whether to fix it here or hand it to a fresh thread. Both routes start again at phase 1 with that bug as the task.
 
@@ -122,6 +122,7 @@ Say what did not run. Never imply a check passed.
 - `references/security-lifecycle.md` — secure development lifecycle, gated development, the vulnerability cycle and disclosure, incident response, and why vendor-paid assurance under-delivers. Read it when security paths matched, when someone offers a certificate or a process as proof of safety, or when a finding raises "why wasn't this caught earlier".
 
 Four sibling skills are named above (`expert-debugging`, `ruthless-testing`,
-`refactoring-discipline`, `grill-me-till-prd`). Load them by name; the first
-three ship in this repo under `skills/expert-programmer/`. If one is not
-installed, carry on without it and say so.
+`refactoring-discipline`, `grill-me-till-prd`, `expert-delivery`,
+`dry-orthogonality-review`). Load them by name; all but `grill-me-till-prd` ship
+in this repo under `skills/expert-programmer/`. If one is not installed, carry
+on without it and say so.
