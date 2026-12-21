@@ -2,8 +2,9 @@
 
 Two kinds of skill live here. Three decision gates force a decision before an
 irreversible step — writing the spec, landing a risky change, shipping. The other
-forty-eight are reference tools: twelve working toolkits and thirty-six review
-instruments you point at a design, an API or the source code itself.
+forty-nine are reference tools: twelve working toolkits, thirty-six review
+instruments you point at a design, an API or the source code itself, and one
+procedure that lays an agreed structure over a repository.
 
 Built on the [Agent Skills](https://agentskills.io) open standard, so they work in
 any coding agent that reads a `SKILL.md` folder.
@@ -17,6 +18,7 @@ any coding agent that reads a `SKILL.md` folder.
 | API security reviews | 10 | Against a specified or running API |
 | Code security reviews | 12 | Against the source code itself |
 | Toolkits | 12 | Only when you ask |
+| Repo setup | 1 | Once, when a repo needs its agent layer |
 
 ## Install
 
@@ -42,6 +44,17 @@ it expensive to change your mind.
 | [grill-me-till-prd](skills/productivity/grill-me-till-prd) | Asks you one question at a time until the idea is clear, then writes your answers into a PRD before any build starts. |
 | [risky-changes](skills/engineering/risky-changes) | Makes you list what could break, how to roll back, and a go/no-go before a risky change lands. |
 | [build-review-ship](skills/engineering/build-review-ship) | Builds your change, then sends it through independent reviewers with scored findings and approval gates before shipping. |
+
+## Repo setup
+
+Not a gate and not a review instrument: a one-off procedure that lays an agreed
+structure over a codebase. It audits what already exists, proposes a pruned tree,
+and only then creates and relocates files — deep skeletons for the agent-layer
+files, a title line for everything else, never an unapproved overwrite.
+
+| Skill | Description |
+| --- | --- |
+| [scaffold-repo](skills/engineering/scaffold-repo) | Brings a software repo to the standard agent-ready layout — docs, specs, agent config, design, governance — after an audit you approve. |
 
 ## Security design reviews
 
@@ -169,7 +182,8 @@ skills/
 │   └── grill-me-till-prd/
 ├── engineering/
 │   ├── build-review-ship/
-│   └── risky-changes/
+│   ├── risky-changes/
+│   └── scaffold-repo/
 ├── expert-programmer/
 │   ├── expert-debugging/
 │   ├── expert-estimating/
@@ -265,10 +279,20 @@ authors' own. The skill bodies cite nothing, like the two sets above; the three
 `references/` files name the chapter and section each block came from. A browsable
 chapter library for the book is kept outside this repo.
 
+`scaffold-repo` is not extracted from a source. Its canonical tree is the author's own
+standing repo template — AGENTS.md, the agent config directory, `docs/adr/`, the
+`specs/` constitution-active-archive trio, `evals/` — with three conditional sections added:
+a design and content layer, a governance and hygiene layer, and the scripts or runtime
+machinery around an app. The workflow rules (infer before asking, one file per topic unless a
+split is justified, approve each overwrite, review the proposal before touching anything) are
+standing preferences, not book material.
+
 ## Where to start
 
 Run a gate first: `grill-me-till-prd` for an idea, `risky-changes` for a risky
-change, `build-review-ship` before anything ships. While you build, the toolkits are
+change, `build-review-ship` before anything ships. Before any of them, on a repo
+that has no agent layer yet, `scaffold-repo` once so there is somewhere for the
+spec, the decisions and the review to land. While you build, the toolkits are
 the reference. When you review, open the matching review set — design first, then the
 API set against the calls the service actually makes, then the code set against the
 source when you have it.
